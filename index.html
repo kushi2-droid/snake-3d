@@ -4,6 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>SNAKE 3D: EVOLUTION</title>
+  <meta name="theme-color" content="#20211f" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Snake 3D" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none'%3E%3Crect width='64' height='64' rx='14' fill='%23070B19'/%3E%3Crect x='4' y='4' width='56' height='56' rx='10' stroke='%2300F0FF' stroke-width='2' stroke-opacity='0.4'/%3E%3Crect x='12' y='36' width='10' height='10' rx='3' fill='%2306B6D4'/%3E%3Crect x='24' y='36' width='10' height='10' rx='3' fill='%2300E5FF'/%3E%3Crect x='24' y='24' width='10' height='10' rx='3' fill='%2300F0FF'/%3E%3Crect x='36' y='24' width='12' height='12' rx='4' fill='%2367E8F9'/%3E%3Ccircle cx='44' cy='27' r='1.5' fill='%23070B19'/%3E%3Ccircle cx='44' cy='33' r='1.5' fill='%23070B19'/%3E%3Ccircle cx='48' cy='16' r='5' fill='%23FF2A85'/%3E%3Ccircle cx='48' cy='16' r='2.5' fill='%23FFD1E6'/%3E%3C/svg%3E" />
   <style>
     /* Official unslop-mcp preset: teenage-engineering (Light :root + active .dark companion) */
@@ -917,13 +925,303 @@
       .hud-subbar { display: none; }
       .modal-card { padding: 16px 14px; }
     }
-    @media (orientation: landscape) and (max-height: 520px) {
-      .mobile-controls { left: auto; right: max(14px, env(safe-area-inset-right)); transform: none; bottom: max(12px, env(safe-area-inset-bottom)); }
-      .dpad-grid { grid-template-columns: repeat(3, 60px); grid-template-rows: repeat(2, 56px); gap: 8px; }
-      .dpad-btn { width: 60px; height: 56px; min-width: 56px; min-height: 56px; font-size: 1.25rem; }
-      .map-legend { bottom: max(10px, env(safe-area-inset-bottom)); left: max(10px, env(safe-area-inset-left)); transform: none; max-width: 58vw; }
-      .hud-subbar { top: 54px; }
+    /* ROTATE PHONE OVERLAY */
+    #rotate-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: max(20px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+      background-color: var(--surface-0);
+      text-align: center;
     }
+    .rotate-card {
+      width: min(92vw, 340px);
+      padding: 24px 20px;
+      background-color: var(--surface-1);
+      border: 1px solid var(--border-subtle);
+      border-top: 3px solid var(--accent);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .rotate-icon {
+      width: 56px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--accent);
+      border-radius: var(--radius-md);
+      color: var(--accent);
+      font-size: 1.6rem;
+      font-weight: 700;
+    }
+    .rotate-card h2 {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      color: var(--text-primary);
+      letter-spacing: var(--tracking-display);
+    }
+    .rotate-card p {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+    .btn-rotate-bypass {
+      margin-top: 4px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background-color: var(--surface-elevated);
+      color: var(--text-muted);
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 36px;
+    }
+    .btn-rotate-bypass:hover {
+      border-color: var(--accent);
+      color: var(--text-primary);
+    }
+
+    /* COMPACT SHORT LANDSCAPE (844x300, 667x300, mobile landscape with address bar) */
+    @media (orientation: landscape) and (max-height: 500px) {
+      #menu-overlay.ff-lobby {
+        padding: max(6px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+        overflow-y: auto;
+        justify-content: flex-start;
+        gap: 6px;
+      }
+      .lobby-top {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: nowrap;
+        gap: 6px;
+        flex-shrink: 0;
+      }
+      .profile-card {
+        flex-shrink: 0;
+        min-width: 0;
+        width: auto;
+        padding: 4px 18px 4px 5px;
+        gap: 6px;
+      }
+      .profile-avatar { width: 28px; height: 28px; font-size: 0.85rem; }
+      .profile-brand { font-size: 0.72rem; white-space: nowrap; }
+      .profile-subrow { font-size: 0.6rem; gap: 6px; margin-top: 1px; }
+      .profile-lv-badge { font-size: 0.58rem; padding: 0 5px; }
+      .xp-track { width: 92px; height: 3px; margin-top: 2px; }
+      .lobby-topright {
+        flex-wrap: nowrap;
+        justify-content: flex-end;
+        gap: 4px;
+      }
+      .lobby-stat-chip {
+        padding: 4px 7px;
+        font-size: 0.58rem;
+        white-space: nowrap;
+      }
+      .lobby-stat-chip strong { font-size: 0.72rem; }
+      .lobby-topright .btn-hud {
+        padding: 4px 7px;
+        font-size: 0.58rem;
+        min-height: 28px;
+        white-space: nowrap;
+      }
+
+      /* Put compact left rail + open 3D center + compact right CTA side-by-side inside ~240px height */
+      .lobby-middle {
+        position: static;
+        flex: 1 0 auto;
+        padding: 2px 0;
+        align-items: center;
+        justify-content: flex-start;
+        min-height: 0;
+      }
+      .lobby-rail {
+        display: flex;
+        flex-direction: column;
+        width: 122px;
+        gap: 5px;
+      }
+      .rail-btn {
+        padding: 6px 8px;
+        min-height: 36px;
+        align-items: flex-start;
+        text-align: left;
+      }
+      .rail-btn strong { font-size: 0.68rem; letter-spacing: 0.06em; }
+      .rail-btn span { display: none; }
+      .controls-popover {
+        left: max(136px, env(safe-area-inset-left));
+        bottom: auto;
+        top: max(48px, env(safe-area-inset-top));
+        width: 240px;
+        padding: 8px;
+      }
+
+      .lobby-bottom {
+        position: absolute;
+        right: max(8px, env(safe-area-inset-right));
+        bottom: max(6px, env(safe-area-inset-bottom));
+        width: auto;
+        flex-direction: column;
+        align-items: flex-end;
+        justify-content: flex-end;
+        gap: 0;
+        pointer-events: none;
+      }
+      .lobby-hero-tag { display: none; }
+      .lobby-cta-cluster {
+        width: min(60vw, 356px);
+        max-width: 356px;
+        gap: 4px;
+        pointer-events: auto;
+      }
+      .lobby-cta-cluster .mode-toggle {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4px;
+        margin-bottom: 0;
+      }
+      .lobby-cta-cluster .mode-btn {
+        min-height: 30px;
+        padding: 4px 6px;
+      }
+      .lobby-cta-cluster .mode-btn strong { font-size: 0.64rem; letter-spacing: 0.05em; }
+      .lobby-cta-cluster .mode-btn span { display: none; }
+
+      .lobby-cta-cluster .map-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 4px;
+        margin-bottom: 0;
+      }
+      .lobby-cta-cluster .map-card {
+        min-height: 44px;
+        padding: 4px 3px;
+      }
+      .lobby-cta-cluster .map-card .map-icon { font-size: 0.9rem; margin-bottom: 1px; }
+      .lobby-cta-cluster .map-card .map-name { font-size: 0.56rem; line-height: 1.08; }
+      .lobby-cta-cluster .map-card .map-meta { display: none; }
+      .lobby-cta-cluster .map-card .map-lock-tag { font-size: 0.48rem; padding: 1px 3px; margin-top: 2px; }
+
+      .lobby-cta-cluster .difficulty-group {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 4px;
+        margin-bottom: 0;
+      }
+      .lobby-cta-cluster .diff-btn {
+        min-height: 26px;
+        padding: 3px 4px;
+        font-size: 0.58rem;
+      }
+      .lobby-start-btn {
+        min-height: 38px;
+        padding: 7px 14px;
+        font-size: 1rem;
+        letter-spacing: 0.16em;
+        width: 100%;
+      }
+
+      /* Thin single-row in-play HUD + side D-Pad clear of the board */
+      .hud-bar {
+        top: max(4px, env(safe-area-inset-top));
+        left: max(6px, env(safe-area-inset-left));
+        right: max(6px, env(safe-area-inset-right));
+        width: auto;
+        transform: none;
+        flex-wrap: nowrap;
+        padding: 3px 7px;
+        gap: 5px;
+        min-height: 32px;
+        overflow-x: auto;
+      }
+      .hud-stats {
+        flex-wrap: nowrap;
+        gap: 7px;
+        flex-shrink: 0;
+      }
+      .stat-item {
+        flex-direction: row;
+        align-items: baseline;
+        gap: 3px;
+        white-space: nowrap;
+      }
+      .stat-label { font-size: 0.5rem; letter-spacing: 0.04em; }
+      .stat-value { font-size: 0.72rem; }
+      .hud-actions {
+        flex-wrap: nowrap;
+        gap: 3px;
+        flex-shrink: 0;
+      }
+      .hud-actions .btn-hud {
+        padding: 2px 5px;
+        font-size: 0.54rem;
+        min-height: 24px;
+        white-space: nowrap;
+      }
+      .hud-subbar, .map-legend { display: none !important; }
+
+      .mobile-controls {
+        left: auto;
+        right: max(8px, env(safe-area-inset-right));
+        transform: none;
+        bottom: max(8px, env(safe-area-inset-bottom));
+      }
+      .dpad-grid {
+        grid-template-columns: repeat(3, 52px);
+        grid-template-rows: repeat(2, 48px);
+        gap: 5px;
+      }
+      .dpad-btn {
+        width: 52px;
+        height: 48px;
+        min-width: 48px;
+        min-height: 44px;
+        font-size: 1.15rem;
+      }
+
+      /* Modals allow clean vertical scrolling at 300px height */
+      .overlay {
+        align-items: flex-start;
+        padding: max(8px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+      }
+      .overlay.ready-banner { align-items: center; }
+      .modal-card {
+        margin: auto;
+        padding: 12px 14px;
+        max-height: none;
+      }
+      .modal-card.studio {
+        height: auto;
+        min-height: 92dvh;
+        overflow: visible;
+      }
+      .studio-body {
+        display: flex;
+        flex-direction: column;
+        overflow: visible;
+      }
+      .preview-box { height: 150px; }
+      .toast-container, #toast-container {
+        top: max(42px, calc(env(safe-area-inset-top) + 38px));
+      }
+      .ready-pill {
+        padding: 8px 16px;
+      }
+      .ready-pill h2 { font-size: 1rem; }
+      .ready-pill p { font-size: 0.68rem; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -937,6 +1235,18 @@
     <div id="canvas-container" aria-label="3D Snake Evolution Arena"></div>
     <div id="flash-overlay"></div>
     <div id="toast-container" aria-live="polite"></div>
+
+    <!-- ROTATE PHONE PROMPT (touch devices in portrait) -->
+    <section id="rotate-overlay" class="hidden" aria-live="assertive" aria-label="Rotate your device to landscape">
+      <div class="rotate-card">
+        <div class="rotate-icon" aria-hidden="true">↻</div>
+        <h2>Rotate your phone</h2>
+        <p>Snake 3D plays best in landscape mode with full-screen arena framing and side controls.</p>
+        <button id="btn-play-portrait" type="button" class="btn-rotate-bypass">Play in portrait anyway</button>
+      </div>
+    </section>
+
+
 
     <!-- TOP HUD BAR -->
     <header id="hud-bar" class="hud-bar hidden">
@@ -1110,7 +1420,7 @@
     <section id="ready-overlay" class="overlay ready-banner hidden">
       <div class="ready-pill">
         <h2>GET READY</h2>
-        <p id="ready-hint">Press any direction key or wait to launch</p>
+        <p id="ready-hint">Press any direction key, tap D-Pad, or swipe to launch</p>
       </div>
     </section>
 
@@ -2976,12 +3286,7 @@
       update(dtMs) {
         const safeDt = Math.min(Math.max(0, dtMs), 100);
         if (this.state === GAME_STATES.READY) {
-          this.readyTimerMs -= safeDt;
-          if (this.readyTimerMs <= 0) {
-            this.state = GAME_STATES.PLAYING;
-            this.moveAccumulatorMs = 0;
-            this.emitUi();
-          }
+          // Wait for explicit direction input before launching (no auto-launch).
           return;
         }
         if (this.state !== GAME_STATES.PLAYING) return;
@@ -4430,10 +4735,11 @@
 
         // Dramatic Free Fire-style open lobby camera showcase on MENU
         if (game.state === GAME_STATES.MENU) {
-          const ang = Math.sin(this.clockTime * 0.28) * 0.42;
-          const dist = Math.hypot(this.baseCameraPos.x, this.baseCameraPos.z) * 0.96;
-          this.camera.position.set(Math.sin(ang) * dist, this.baseCameraPos.y * 0.68, Math.cos(ang) * dist);
-          this.camera.lookAt(0, 0.2, 0);
+          this.camera.clearViewOffset();
+          const ang = Math.sin(this.clockTime * 0.28) * 0.36;
+          const dist = Math.hypot(this.baseCameraPos.x, this.baseCameraPos.z) * 0.92;
+          this.camera.position.set(Math.sin(ang) * dist, this.baseCameraPos.y * 0.72, Math.cos(ang) * dist);
+          this.camera.lookAt(0, 0.15, 0);
         } else {
           this.camera.position.lerp(this.baseCameraPos, Math.min(1, safeDt * 6));
           this.camera.lookAt(this.baseLookAt);
@@ -4444,41 +4750,104 @@
 
       handleResize() {
         if (!this.container || !this.renderer || !this.camera) return;
-        const w = this.container.clientWidth || window.innerWidth;
-        const h = this.container.clientHeight || window.innerHeight;
-        const aspect = w / Math.max(1, h);
+        const w = Math.max(1, this.container.clientWidth || window.innerWidth);
+        const h = Math.max(1, this.container.clientHeight || window.innerHeight);
+        const aspect = w / h;
         this.camera.aspect = aspect;
 
         const span = this.gridSize * this.tileStep;
-        const mobilePortrait = aspect < 0.85;
-        if (this.currentMapId === MAP_IDS.SNL) {
-          // Elevated 3/4 view keeping all 100 cells visible with clean HUD & legend margin
-          if (mobilePortrait) {
-            const zoom = (0.85 - aspect) * 16;
-            this.baseCameraPos.set(0, span * 1.9 + zoom, span * 0.62 + zoom * 0.4);
-            this.baseLookAt.set(0, -0.2, 0.9);
-          } else {
-            this.baseCameraPos.set(0, span * 1.44, span * 0.94);
-            this.baseLookAt.set(0, 0.0, -0.35);
-          }
-        } else if (this.currentMapId === MAP_IDS.ICE) {
-          if (mobilePortrait) {
-            const zoom = (0.85 - aspect) * 16;
-            this.baseCameraPos.set(0, span * 1.85 + zoom, span * 0.7 + zoom * 0.4);
-            this.baseLookAt.set(0, -0.2, 1.0);
-          } else {
-            this.baseCameraPos.set(0, span * 1.38, span * 0.92);
-            this.baseLookAt.set(0, 0.0, -0.25);
-          }
-        } else {
-          if (mobilePortrait) {
-            const zoom = (0.85 - aspect) * 16;
-            this.baseCameraPos.set(0, 21.5 + zoom * 1.15, 16.5 + zoom);
-          } else {
-            this.baseCameraPos.set(0, 21.5, 16.5);
-          }
-          this.baseLookAt.set(0, -0.5, 0.8);
+        const wallMargin = this.currentMapId === MAP_IDS.NEO ? 0.95 : (this.currentMapId === MAP_IDS.ICE ? 1.3 : 1.45);
+        const halfExtent = span / 2 + wallMargin;
+        const boxTopY = this.currentMapId === MAP_IDS.NEO ? 0.95 : 1.25;
+        const boxBottomY = -0.35;
+
+        const isShortLandscape = w > h && h <= 500;
+        const isPortrait = aspect < 0.85;
+        const dpadVisible = Boolean(
+          document.getElementById('mobile-controls') &&
+          !document.getElementById('mobile-controls').classList.contains('hidden') &&
+          document.getElementById('mobile-controls').style.display !== 'none'
+        );
+
+        // Reserved HUD / control margins (in CSS pixels) so UI never covers the board
+        let topMargin = 88;
+        let bottomMargin = 42;
+        let leftMargin = 14;
+        let rightMargin = 14;
+        if (isShortLandscape) {
+          topMargin = 44;
+          bottomMargin = 10;
+          rightMargin = dpadVisible ? 182 : 14;
+          leftMargin = 12;
+        } else if (isPortrait) {
+          topMargin = 92;
+          bottomMargin = dpadVisible ? 178 : 54;
+          leftMargin = 10;
+          rightMargin = 10;
         }
+
+        const freeW = Math.max(80, w - leftMargin - rightMargin);
+        const freeH = Math.max(80, h - topMargin - bottomMargin);
+        const freeCx = leftMargin + freeW / 2;
+        const freeCy = topMargin + freeH / 2;
+
+        // Shift frustum center onto the exact open region between HUD and side/bottom controls
+        this.camera.setViewOffset(w, h, w / 2 - freeCx, h / 2 - freeCy, w, h);
+
+        // Pick a comfortable elevation angle per map/aspect (steeper on portrait / short landscape for readability)
+        let elevDeg = 52;
+        if (this.currentMapId === MAP_IDS.SNL) elevDeg = isPortrait ? 68 : (isShortLandscape ? 60 : 57);
+        else if (this.currentMapId === MAP_IDS.ICE) elevDeg = isPortrait ? 66 : (isShortLandscape ? 58 : 56);
+        else elevDeg = isPortrait ? 62 : (isShortLandscape ? 56 : 52);
+
+        const elevRad = (elevDeg * Math.PI) / 180;
+        const dirY = Math.sin(elevRad);
+        const dirZ = Math.cos(elevRad);
+        const target = new THREE.Vector3(0, 0.0, 0.0);
+
+        // 8 corners of the arena bounding volume
+        const corners = [
+          new THREE.Vector3(-halfExtent, boxBottomY, -halfExtent),
+          new THREE.Vector3( halfExtent, boxBottomY, -halfExtent),
+          new THREE.Vector3(-halfExtent, boxBottomY,  halfExtent),
+          new THREE.Vector3( halfExtent, boxBottomY,  halfExtent),
+          new THREE.Vector3(-halfExtent, boxTopY,    -halfExtent),
+          new THREE.Vector3( halfExtent, boxTopY,    -halfExtent),
+          new THREE.Vector3(-halfExtent, boxTopY,     halfExtent),
+          new THREE.Vector3( halfExtent, boxTopY,     halfExtent)
+        ];
+
+        const halfFreeNdcX = (freeW / w) * 0.94;
+        const halfFreeNdcY = (freeH / h) * 0.94;
+        const targetNdcX = (freeCx / w) * 2 - 1;
+        const targetNdcY = -((freeCy / h) * 2 - 1);
+
+        const tempCam = this.camera.clone();
+        const fitsAtDist = (dist) => {
+          tempCam.position.set(0, dirY * dist, dirZ * dist);
+          tempCam.lookAt(target);
+          tempCam.updateMatrixWorld(true);
+          tempCam.updateProjectionMatrix();
+          for (const c of corners) {
+            const p = c.clone().project(tempCam);
+            if (Math.abs(p.x - targetNdcX) > halfFreeNdcX || Math.abs(p.y - targetNdcY) > halfFreeNdcY || p.z < -1 || p.z > 1) {
+              return false;
+            }
+          }
+          return true;
+        };
+
+        let lo = 8, hi = 95;
+        for (let i = 0; i < 20; i++) {
+          const mid = (lo + hi) * 0.5;
+          if (fitsAtDist(mid)) hi = mid;
+          else lo = mid;
+        }
+        const bestDist = hi;
+        this.baseCameraPos.set(0, dirY * bestDist, dirZ * bestDist);
+        this.baseLookAt.copy(target);
+        this.camera.position.copy(this.baseCameraPos);
+        this.camera.lookAt(this.baseLookAt);
         this.camera.updateProjectionMatrix();
         this.renderer.setSize(w, h);
       }
@@ -4896,7 +5265,7 @@
 
         // HUD stats
         $('hud-score').textContent = String(game.score);
-        $('hud-best-label').textContent = isCreative ? 'Creative Best' : 'Best';
+        $('hud-best-label').textContent = (window.innerHeight <= 500 && window.innerWidth > window.innerHeight) ? 'Best' : (isCreative ? 'Creative Best' : 'Best');
         $('hud-best').textContent = String(game.getActiveBestScore());
         $('hud-coins').textContent = String(s.currency);
         $('hud-speed').textContent = `Lv.${game.getSpeedLevel()}`;
@@ -4976,6 +5345,7 @@
 
         syncDpadVisibility(inSession && openModal === null);
         syncMapLegend(inSession && openModal === null);
+        renderer.handleResize();
         syncMuteLabels();
 
         if (game.state === GAME_STATES.GAME_OVER) {
@@ -5203,7 +5573,37 @@
         b.onclick = () => game.setDifficulty(b.dataset.difficulty);
       });
 
-      $('btn-play').onclick = () => game.startGame();
+      const requestFullscreenAndLandscape = () => {
+        try {
+          const el = document.documentElement;
+          const reqFs = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen;
+          if (reqFs && !document.fullscreenElement && !document.webkitFullscreenElement) {
+            const p = reqFs.call(el);
+            if (p && typeof p.then === 'function') {
+              p.then(() => {
+                try {
+                  const lock = screen.orientation && screen.orientation.lock;
+                  if (lock) {
+                    const lp = lock.call(screen.orientation, 'landscape');
+                    if (lp && typeof lp.catch === 'function') lp.catch(() => {});
+                  }
+                } catch (e) {}
+              }).catch(() => {});
+              return;
+            }
+          }
+          const lock = screen.orientation && screen.orientation.lock;
+          if (lock) {
+            const lp = lock.call(screen.orientation, 'landscape');
+            if (lp && typeof lp.catch === 'function') lp.catch(() => {});
+          }
+        } catch (e) {}
+      };
+      $('btn-play').onclick = () => {
+        requestFullscreenAndLandscape();
+        game.startGame();
+        renderer.handleResize();
+      };
       $('btn-hud-pause').onclick = () => {
         if (game.state === GAME_STATES.READY) game.beginPlayingNow();
         game.togglePause();
@@ -5365,7 +5765,49 @@
       });
       controls.attach();
 
+      // Session-remembered "Play in portrait anyway" + rotate prompt on touch portrait devices
+      const PORTRAIT_BYPASS_KEY = 'snake_3d_allow_portrait_session';
+      let portraitAllowed = false;
+      try { portraitAllowed = window.sessionStorage?.getItem(PORTRAIT_BYPASS_KEY) === '1'; } catch (e) {}
+      const isTouchDevice = () => {
+        try {
+          return window.matchMedia('(hover: none) and (pointer: coarse)').matches || (navigator.maxTouchPoints || 0) > 0;
+        } catch (e) { return false; }
+      };
+      const syncRotateOverlay = () => {
+        const ov = $('rotate-overlay');
+        if (!ov) return;
+        const shouldBlock = isTouchDevice() && window.innerHeight > window.innerWidth && !portraitAllowed;
+        if (shouldBlock) {
+          if (game.state === GAME_STATES.PLAYING) {
+            game.togglePause(); // Pause running game; never auto-resume!
+          }
+          ov.classList.remove('hidden');
+        } else {
+          ov.classList.add('hidden');
+        }
+      };
+      const btnPortrait = $('btn-play-portrait');
+      if (btnPortrait) {
+        btnPortrait.onclick = () => {
+          portraitAllowed = true;
+          try { window.sessionStorage?.setItem(PORTRAIT_BYPASS_KEY, '1'); } catch (e) {}
+          syncRotateOverlay();
+          renderer.handleResize();
+        };
+      }
+      window.addEventListener('resize', syncRotateOverlay);
+      window.addEventListener('orientationchange', () => setTimeout(() => { syncRotateOverlay(); renderer.handleResize(); }, 120));
+
+      // Pause running game when tab is hidden; never auto-resume!
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden && game.state === GAME_STATES.PLAYING) {
+          game.togglePause();
+        }
+      });
+
       syncUi();
+      syncRotateOverlay();
       game.startLoop();
     }
 

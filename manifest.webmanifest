@@ -1,0 +1,29 @@
+{
+  "name": "Snake 3D: Evolution",
+  "short_name": "Snake 3D",
+  "description": "3D Snake arcade game with Neo Arcade, Ice Map, Snakes & Ladders, 50 levels per map, and Garage Studio.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "fullscreen",
+    "standalone"
+  ],
+  "orientation": "landscape",
+  "background_color": "#20211f",
+  "theme_color": "#20211f",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
